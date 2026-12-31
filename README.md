@@ -5,7 +5,7 @@ Capture, annotate, and pin screenshots from your Mac’s menu bar, or record you
 ## Install on macOS 15 or later
 
 1. Download [SnepShot.zip](https://github.com/Chris-Perkins/SnepShot/releases/latest/download/SnepShot.zip), unzip it, drag SnepShot to Applications, and open it.
-  1. If macOS blocks it and you trust this download, go to **System Settings → Privacy & Security** and click **Open Anyway** beside SnepShot.
+    - If macOS blocks it and you trust this download, go to **System Settings → Privacy & Security** and click **Open Anyway** beside SnepShot.
 2. Allow SnepShot in **System Settings → Privacy & Security → Screen & System Audio Recording**.
 
 <details>
