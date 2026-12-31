@@ -1,7 +1,4 @@
-<h1>
-  <img src="Resources/AppIcon.png" width="40" align="center" alt="">
-  SnepShot
-</h1>
+# <img src="Resources/AppIcon.png" width="40" align="top" alt=""> SnepShot
 
 Capture, annotate, and pin screenshots from your Mac’s menu bar, or record your screen as an MP4 or GIF. SnepShot works entirely offline.
 
