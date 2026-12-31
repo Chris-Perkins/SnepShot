@@ -87,6 +87,7 @@ final class CaptureSelection {
     func show() {
         for display in source.screens {
             let panel = CapturePanel(contentRect: display.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+            panel.animationBehavior = .none
             panel.level = .init(rawValue: Int(CGWindowLevelForKey(.screenSaverWindow)) + 1)
             panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
             panel.isOpaque = false

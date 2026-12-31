@@ -14,6 +14,7 @@ struct WindowComparison {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         let source = try await CaptureSource()
+        checkPresentation(source)
         checkSelector(source)
         let test = NSPanel(contentRect: CGRect(x: 0, y: 0, width: 240, height: 140), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         test.isOpaque = false
@@ -102,6 +103,21 @@ struct WindowComparison {
             for y in scale..<(shot.height - scale) { checkWhite(shot.width / 2, y) }
             print("PASS no dark margins in rendered \(width) × \(height) tray preview")
         }
+    }
+
+    @MainActor static func checkPresentation(_ source: CaptureSource) {
+        for windowMode in [false, true] {
+            let picker = CaptureSelection(source: source, frames: [:], window: windowMode)
+            picker.show()
+            let panels = NSApp.windows.filter { $0.isVisible && $0.contentView is CaptureCanvas }
+            precondition(panels.count == source.screens.count)
+            for display in source.screens {
+                precondition(panels.contains { $0.frame == display.frame && $0.animationBehavior == .none })
+            }
+            picker.close()
+            precondition(panels.allSatisfy { !$0.isVisible })
+        }
+        print("PASS area and window overlays cover each display without animation")
     }
 
     @MainActor static func checkSelector(_ source: CaptureSource) {
