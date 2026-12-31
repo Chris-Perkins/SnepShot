@@ -28,7 +28,6 @@ check:
 
 install: build
 	$(SIGN) preflight "$(APP)" "$(DEST)"
-	mkdir -p "$(HOME)/Applications"
 	swift Tools/Install.swift "$(APP)" "$(DEST)"
 	$(SIGN) compare "$(APP)" "$(DEST)"
 	$(LSREGISTER) -u "$(CURDIR)/$(APP)" >/dev/null 2>&1 || true
@@ -36,6 +35,7 @@ install: build
 
 run: install
 	open "$(DEST)"
+	@echo "SnepShot is in your menu bar. Look for the camera icon."
 
 release: $(BUNDLE)
 	sh Tools/Bundle.sh .build/release/SnepShot.app arm64 x86_64
