@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist>
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>SnepShot</string>
+    <key>CFBundleName</key>
+    <string>SnepShot</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.snepshot.app</string>
+    <key>CFBundleExecutable</key>
+    <string>SnepShot</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleIconFile</key>
+    <string>Snap.icns</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>15.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>Show your camera in a floating bubble when you enable it for a recording.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Include your voice when you turn on the microphone for a recording.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Include computer audio when you turn it on for a recording.</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>Capture the display or area you choose for screenshots and recordings.</string>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Screenshot</string>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array><string>public.image</string><string>public.movie</string></array>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>SnepShot Project</string>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array><string>local.snepshot.project</string></array>
+        </dict>
+    </array>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>local.snepshot.project</string>
+            <key>UTTypeDescription</key>
+            <string>SnepShot Project</string>
+            <key>UTTypeConformsTo</key>
+            <array><string>public.data</string></array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array><string>snepshot</string></array>
+            </dict>
+        </dict>
+    </array>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>SnepShot</string>
+            <key>CFBundleURLSchemes</key>
+            <array><string>snepshot</string></array>
+        </dict>
+    </array>
+</dict>
+</plist>

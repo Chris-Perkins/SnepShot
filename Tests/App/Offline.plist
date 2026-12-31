@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>SnepShot Offline Test</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.snepshot.offlinetest</string>
+    <key>CFBundleExecutable</key>
+    <string>Offline</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSUIElement</key>
+    <true/>
+</dict>
+</plist>
