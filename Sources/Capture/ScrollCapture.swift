@@ -5,9 +5,15 @@ private actor ScrollProcessor {
 
     init(_ image: CGImage) { stitcher = ScrollStitcher(image) }
 
-    func add(_ image: CGImage) -> (ScrollStitcher.Progress, ScrollAxis?, String) {
+    func add(_ image: CGImage) -> (ScrollStitcher.Progress, String, String) {
         let result = stitcher.add(image)
-        return (result, stitcher.axis, "\(stitcher.width) × \(stitcher.height) px")
+        let hint: String
+        switch stitcher.axis {
+        case .vertical: hint = stitcher.reversed ? "Keep scrolling up" : "Keep scrolling down"
+        case .horizontal: hint = stitcher.reversed ? "Keep scrolling left" : "Keep scrolling right"
+        case nil: hint = "Scroll in one direction"
+        }
+        return (result, hint, "\(stitcher.width) × \(stitcher.height) px")
     }
 
     func render() -> CGImage? { stitcher.render() }
@@ -19,7 +25,7 @@ final class ScrollCapture: NSObject {
     private var finishing = false
     private let outline: HoverPanel
     private let bar: HoverPanel
-    private let heading = NSTextField(labelWithString: "Scroll down or right slowly")
+    private let heading = NSTextField(labelWithString: "Scroll in one direction")
     private let detail = NSTextField(labelWithString: "")
     private let finishButton = NSButton(title: "Finish", target: nil, action: nil)
 
@@ -38,15 +44,20 @@ final class ScrollCapture: NSObject {
             let processor = ScrollProcessor(first)
             do {
                 let source = try await CaptureSource()
+                var failures = 0
+                var deadline = ContinuousClock.now
                 while true {
-                    try await Task.sleep(for: .milliseconds(100))
+                    // Include capture and matching time in the interval to avoid
+                    // losing overlap during fast scrolls on large displays.
+                    try await Task.sleep(until: deadline, clock: .continuous)
+                    deadline = .now + .milliseconds(80)
                     let finalFrame = session.finishing
                     let snapshot = try await source.snapshot(in: rect)
                     try Task.checkCancellation()
                     guard let frame = snapshot.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
                         throw CocoaError(.fileReadCorruptFile)
                     }
-                    let (status, axis, size) = await processor.add(frame)
+                    let (status, hint, size) = await processor.add(frame)
                     try Task.checkCancellation()
                     if session.detail.stringValue != size { session.detail.stringValue = size }
                     if status == .limit {
@@ -57,11 +68,13 @@ final class ScrollCapture: NSObject {
                     if finalFrame { break }
                     if session.finishing { continue }
                     if status == .noMatch {
+                        failures += 1
+                        guard failures >= 3 else { continue }
                         session.heading.stringValue = "Scroll back to reconnect"
                         session.finishButton.toolTip = "Finish with the last matching frame"
                         session.detail.textColor = .systemOrange
                     } else {
-                        let hint = axis.map { $0 == .vertical ? "Keep scrolling down" : "Keep scrolling right" } ?? "Scroll down or right slowly"
+                        failures = 0
                         if session.heading.stringValue != hint {
                             session.heading.stringValue = hint
                             session.finishButton.toolTip = nil
