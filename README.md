@@ -15,5 +15,3 @@ Capture, annotate, and pin screenshots from your Mac’s menu bar, or record you
 ## Screen recording
 
 ![Recording a weather forecast and reviewing the clip in Quick Access](docs/recording.gif)
-
-[Shortcuts, usage, and building from source](docs/Guide.md)
