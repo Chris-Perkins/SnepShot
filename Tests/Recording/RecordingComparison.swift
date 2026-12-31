@@ -54,6 +54,7 @@ struct RecordingComparison {
             return
         }
         guard CGPreflightScreenCaptureAccess() else {
+            checkFormats(rect, on: screen)
             print("SKIP test runner lacks screen recording permission")
             return
         }
@@ -102,6 +103,20 @@ struct RecordingComparison {
         let count = CGImageSourceGetCount(images)
         precondition(count > 10)
         print("PASS animated GIF with \(count) frames")
+        checkFormats(rect, on: screen)
+    }
+
+    @MainActor static func checkFormats(_ rect: CGRect, on screen: NSScreen) {
+        let controls = RecorderControls(rect: rect, screen: screen, gif: false)
+        defer { controls.dismiss() }
+        controls.render(.setup, elapsed: 0)
+        for format in ["GIF", "Video"] {
+            let buttons = controls.bar.contentView!.subviews.compactMap { $0 as? NSButton }
+            let button = buttons.first { $0.title == format }!
+            button.performClick(nil)
+            precondition(controls.options.gif == (format == "GIF"))
+        }
+        print("PASS Record Screen switches between GIF and Video")
     }
 
     @MainActor static func runSignal(_ rect: CGRect) throws {

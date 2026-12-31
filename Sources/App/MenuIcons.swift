@@ -31,7 +31,7 @@ enum MenuArtwork {
 extension Command {
     var menuImage: NSImage? {
         switch self {
-        case .area, .previous, .full, .window, .scrolling, .record, .gif, .history:
+        case .area, .previous, .full, .window, .scrolling, .record, .history:
             return MenuArtwork.icon { self.drawMenuIcon() }
         case .preferences: return nil
         default: return MenuArtwork.symbolImage(icon)
@@ -100,16 +100,6 @@ extension Command {
                  .init(x: 15.25, y: 10.7), .init(x: 14.6, y: 11.1), .init(x: 10.75, y: 9))
             NSColor.black.withAlphaComponent(0.38).setStroke()
             line(.init(x: 3.5, y: 10), .init(x: 7.8, y: 10))
-        case .gif:
-            box(1, 2.5, 14, 11, 1.7)
-            for x: CGFloat in [3.4, 12.6] {
-                for y: CGFloat in [5, 8, 11] { dot(x, y) }
-            }
-            let play = NSBezierPath()
-            play.move(to: NSPoint(x: 6.5, y: 5.3))
-            play.line(to: NSPoint(x: 10.4, y: 8))
-            play.line(to: NSPoint(x: 6.5, y: 10.7))
-            play.fill()
         case .history:
             let path = NSBezierPath()
             path.appendArc(withCenter: NSPoint(x: 8, y: 8), radius: 7.05, startAngle: 187, endAngle: 494)

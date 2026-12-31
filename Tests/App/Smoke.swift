@@ -67,7 +67,7 @@ struct Smoke {
         if prefs.string(forKey: "lastRect") != nil { rows.append("Capture Previous Area") }
         rows.append("Capture Fullscreen")
         if NSScreen.screens.count > 1 { rows.append("Capture All Displays") }
-        rows += ["Capture Window", "Scrolling Capture", "Record Screen", "Record GIF", "-", "Capture History…", "-", "Settings…", "-", "Quit"]
+        rows += ["Capture Window", "Scrolling Capture", "Record Screen", "-", "Capture History…", "-", "Settings…", "-", "Quit"]
         precondition(menu.items.filter { !$0.isHidden }.map { $0.isSeparatorItem ? "-" : $0.title } == rows)
         let shortcuts = menu.items.filter(\.isHidden)
         precondition(shortcuts.count == 1 && shortcuts[0].allowsKeyEquivalentWhenHidden && shortcuts[0].keyEquivalent == "v")

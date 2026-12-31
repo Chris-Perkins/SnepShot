@@ -41,7 +41,7 @@ If macOS reserves a shortcut, SnepShot lists the conflict and leaves the menu ac
 - **Capture Area** lets you drag a rectangle. Press Space to switch between area and window capture. Press A before releasing the mouse to adjust the rectangle, then press Return to capture. Press Esc to cancel.
 - **Capture Window** lets you choose a window. Press S to toggle the shadow for that capture.
 - **Scrolling Capture** stitches a long page into one image. Select the scrolling content, scroll slowly down or right, then click **Finish**.
-- **Record Screen** and **Record GIF** let you select a region, set options, and click **Record**. Use the floating controls to pause or stop. Open the recording to trim it, change speed, or export MP4 or GIF.
+- Choose **Record Screen**, select a region, then choose **Video** or **GIF** and click **Record**. Use the floating controls to pause or stop. Open the recording to trim it, change speed, or export MP4 or GIF.
 
 Camera and microphone access are optional. Showing keyboard shortcuts in recordings requires Input Monitoring permission.
 

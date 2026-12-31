@@ -57,7 +57,7 @@ struct MenuAppearance {
                     }
                     let background = level(180, 60)
                     precondition(dark ? background < 0.5 : background > 0.5)
-                    for row in 0..<6 {
+                    for row in menu.items.prefix(while: { !$0.isSeparatorItem }).indices {
                         let center = 30 + row * 30
                         let contrast = ((center - 8)...(center + 8)).flatMap { y in
                             (28...44).map { x in abs(level(x, y) - background) }

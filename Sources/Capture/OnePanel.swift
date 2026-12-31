@@ -7,10 +7,10 @@ final class OnePanel: HoverPanel {
     private let display: NSScreen
     let canvas = OneSelection()
     let captureBar = OneToolbar()
-    let modes: [Command] = [.area, .window, .full, .timer, .scrolling, .ocr, .capturePin, .record, .gif]
+    let modes: [Command] = [.area, .window, .full, .timer, .scrolling, .ocr, .capturePin, .record]
     var mode = Command.area
     var selectsArea: Bool { mode != .window && mode != .full }
-    var recording: Bool { mode == .record || mode == .gif }
+    var recording: Bool { mode == .record }
 
     static func show(_ callback: @escaping Callback) {
         cancel()

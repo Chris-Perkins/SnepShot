@@ -36,14 +36,8 @@ final class OneToolbar: NSVisualEffectView, NSTextFieldDelegate {
 
         _ = button("xmark.circle.fill", "Cancel (Esc)", CGRect(x: 9, y: 46, width: 29, height: 32)) { _ in OnePanel.cancel() }
         for (index, mode) in panel.modes.enumerated() {
-            let rect = CGRect(x: 44 + index * 37, y: 46, width: 34, height: 32)
-            let item = button(mode.icon, "\(mode.name) (\(index + 1))", rect) { [weak panel] _ in panel?.choose(mode) }
-            if mode == .gif {
-                item.imagePosition = .noImage
-                item.title = "GIF"
-                item.font = .systemFont(ofSize: 12, weight: .bold)
-            }
-            buttons[mode] = item
+            let rect = CGRect(x: 44 + index * 42, y: 46, width: 34, height: 32)
+            buttons[mode] = button(mode.icon, "\(mode.name) (\(index + 1))", rect) { [weak panel] _ in panel?.choose(mode) }
         }
         _ = button("slider.horizontal.3", "Options", CGRect(x: 386, y: 46, width: 34, height: 32)) { [weak self] sender in
             self?.options(sender)
@@ -95,7 +89,7 @@ final class OneToolbar: NSVisualEffectView, NSTextFieldDelegate {
         switch panel.mode {
         case .window: action = "Select"
         case .timer: action = "Start \(prefs.integer(forKey: "delay"))s"
-        case .record, .gif: action = "Record"
+        case .record: action = "Record"
         case .scrolling: action = "Start"
         case .ocr: action = "Copy Text"
         case .capturePin: action = "Pin"

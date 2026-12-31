@@ -161,7 +161,7 @@ final class SnepApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         add([.full])
         if NSScreen.screens.count > 1 { add([.displays]) }
         add([.window, .scrolling])
-        add(Recorder.shared.isRecording ? [.stop, .pause] : [.record, .gif])
+        add(Recorder.shared.isRecording ? [.stop, .pause] : [.record])
         menu.addItem(.separator())
         if !Pins.active.isEmpty {
             let pins = NSMenu()
